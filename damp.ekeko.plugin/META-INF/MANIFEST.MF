@@ -20,7 +20,7 @@ Require-Bundle: org.eclipse.ui,
 Bundle-ActivationPolicy: lazy
 Bundle-RequiredExecutionEnvironment: JavaSE-25
 Bundle-ClassPath: .,
- libs/nrepl-0.6.0.jar
+ libs/nrepl-1.7.0.jar
 Export-Package: barista,
  baristaui.actions;
   uses:="org.eclipse.ui,

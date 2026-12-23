@@ -1,5 +1,4 @@
-(ns damp.ekeko.jdt.markers
-    (:import [org.eclipse.ui.IMarkerResolution]))
+(ns damp.ekeko.jdt.markers)
 
 (def markers (atom '()))
 

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site>
+   <feature id="damp.ekeko.feature">
+      <category name="ekeko"/>
+   </feature>
+   <feature id="damp.ekeko.visualizer.feature">
+      <category name="ekeko"/>
+   </feature>
+   <category-def name="ekeko" label="Ekeko"/>
+</site>

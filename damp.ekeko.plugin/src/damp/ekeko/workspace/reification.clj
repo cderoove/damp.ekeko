@@ -4,7 +4,7 @@
   damp.ekeko.workspace.reification
   (:refer-clojure :exclude [==])
   (:use [clojure.core.logic])
-  (require 
+  (:require 
     [damp.ekeko [ekekomodel :as ekekomodel]]
     [damp.ekeko.workspace [projectmodel :as projectmodel]]))
 

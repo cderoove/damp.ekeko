@@ -8,7 +8,7 @@
            [org.eclipse.core.runtime.jobs Job]
            [org.eclipse.core.runtime Status]
            [damp.ekeko EkekoModel JavaProjectModel ProjectModel])
-  (require [damp.ekeko [ekekomodel :as ekekomodel]]))
+  (:require [damp.ekeko [ekekomodel :as ekekomodel]]))
 
 ; JDT 
 ; ---

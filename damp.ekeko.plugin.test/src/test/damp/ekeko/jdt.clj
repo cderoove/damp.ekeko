@@ -4,7 +4,7 @@
   test.damp.ekeko.jdt
   (:refer-clojure :exclude [== type declare])
   (:require 
-    [clojure.core.logic :exclude [is] :as l]
+    [clojure.core.logic :as l]
     [test.damp [ekeko :as test]]
     [damp.ekeko [logic :as logic]]
     [damp.ekeko.jdt 

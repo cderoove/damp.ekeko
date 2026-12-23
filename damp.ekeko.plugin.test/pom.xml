@@ -25,37 +25,12 @@
 			<plugin>
 				<groupId>org.eclipse.tycho</groupId>
 				<artifactId>tycho-surefire-plugin</artifactId>
-				<version>${tycho-extras.version}</version>
+				<version>${tycho.version}</version>
 
 				<configuration>
 					<useUIHarness>true</useUIHarness>
 					<useUIThread>false</useUIThread>
 					<argLine>-Xms128m -Xmx2048m ${os-jvm-flags}</argLine>
-
-
-					<configuration>
-						<testRuntime>p2Installed</testRuntime>
-					</configuration>
-
-					<dependencies>
-						<dependency>
-							<type>p2-installable-unit</type>
-							<artifactId>org.eclipse.pde.feature.group</artifactId>
-							<version>${platform-version}</version>
-						</dependency>
-
-						<dependency>
-							<type>p2-installable-unit</type>
-							<artifactId>org.eclipse.sdk.feature.group</artifactId>
-						</dependency>
-
-						<dependency>
-							<type>eclipse-feature</type>
-							<artifactId>org.eclipse.jdt</artifactId>
-							<version>${platform-version}</version>
-						</dependency>
-
-					</dependencies>
 				</configuration>
 			</plugin>
 		</plugins>

@@ -26,12 +26,7 @@
 package damp.ekeko.soot;
 
 
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.OutputStream;
-import java.io.OutputStreamWriter;
 import java.io.PrintStream;
-import java.io.PrintWriter;
 import java.util.Date;
 import java.util.Iterator;
 
@@ -48,7 +43,6 @@ import soot.Timers;
 import soot.Transform;
 import soot.options.CGOptions;
 import soot.options.Options;
-import soot.toolkits.astmetrics.ClassData;
 
 /*
  * This class is a copy of the one of SOOT. Except that it doesn't call  PackManager.v().writeOutput(); such that no Jimple Bodies are released. 
@@ -185,35 +179,6 @@ public class EkekoSootMain {
 
             Scene.v().loadNecessaryClasses();
 
-            /*
-             * By this all the java to jimple has occured so we just check ast-metrics flag
-             * 
-             * If it is set......print the astMetrics.xml file and stop executing soot
-             */
-            if(Options.v().ast_metrics()){
-        	   	try{
-            		OutputStream streamOut = new FileOutputStream("../astMetrics.xml");
-            		PrintWriter writerOut = new PrintWriter(new OutputStreamWriter(streamOut));
-            		writerOut.println("<?xml version='1.0'?>");
-            		writerOut.println("<ASTMetrics>");		 		
-            		
-            		Iterator<ClassData> it = G.v().ASTMetricsData.iterator();
-            		while(it.hasNext()){
-            			//each is a classData object
-            			ClassData cData = it.next();
-            			writerOut.println(cData.toString());
-            		}
-
-            		writerOut.println("</ASTMetrics>");
-             		writerOut.flush();
-            		streamOut.close();
-            	} catch (IOException e) {
-            		throw new CompilationDeathException("Cannot output file astMetrics",e);
-            	}
-                return;
-            }
-            
-            
             PackManager.v().runPacks();
             //PackManager.v().writeOutput();
 

@@ -30,17 +30,14 @@ Included dependencies:
 
 External dependencies:
 - Eclipse Plugin &quot;org.eclipse.jdt.astview&quot; (Eclipse Public License): http://www.eclipse.org/jdt/ui/astview/index.php 
-- Eclipse Plugin &quot;Counterclockwise&quot; (Eclipse Public License): http://code.google.com/p/counterclockwise/
    </license>
 
    <url>
       <update label="Ekeko Update Site" url="http://soft.vub.ac.be/~cderoove/eclipse/"/>
-      <discovery label="Counterclockwise Update Site" url="http://updatesite.ccw-ide.org/stable/"/>
    </url>
 
    <requires>
-      <import feature="ccw.feature"/>
-      <import feature="org.eclipse.jdt" version="3.9.2.v20140221-1700"/>
+      <import feature="org.eclipse.jdt"/>
    </requires>
 
    <plugin

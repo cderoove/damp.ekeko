@@ -10,15 +10,14 @@
   (:require [damp.ekeko.util [text :as text]]
             [damp.ekeko.gui :as gui]))
 
-;; damp.ekeko.soot's whole-program-analysis relations (and damp.ekeko.jdt.soot,
-;; its JDT-facing counterpart) used to be :use'd here unconditionally, which
-;; meant simply requiring this namespace pulled in Soot and its whole
-;; (large, fairly dated) dependency tree, whether or not any Soot-based
-;; relation was actually used. They're unaffected and still fully available,
-;; just no longer forced onto every consumer of damp.ekeko -- require them
-;; explicitly to use them:
-;;   (require '[damp.ekeko.soot.soot :refer :all])
-;;   (require '[damp.ekeko.jdt.soot :refer :all])
+;; The relations over Soot's whole-program analyses (damp.ekeko.soot.soot and
+;; its JDT-facing counterpart damp.ekeko.jdt.soot) are only referred to when the
+;; host ships them. The Eclipse plugin does, so its queries can use them
+;; unqualified. The jdt.ls bundle (damp.ekeko.jdtls) leaves them out, together
+;; with Soot itself.
+(when (.getResource (clojure.lang.RT/baseLoader) "soot/Scene.class")
+  (use '[damp.ekeko.soot soot]
+       '[damp.ekeko.jdt soot]))
 
 ;; damp.ekeko.gui is supplied by the host that runs Ekeko: the Eclipse
 ;; plugin's opens Barista views in the SWT UI, while the jdt.ls bundle's

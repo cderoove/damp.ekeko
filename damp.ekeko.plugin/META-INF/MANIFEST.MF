@@ -18,7 +18,7 @@ Require-Bundle: org.eclipse.ui,
  org.eclipse.debug.core,
  damp.libs
 Bundle-ActivationPolicy: lazy
-Bundle-RequiredExecutionEnvironment: JavaSE-1.7
+Bundle-RequiredExecutionEnvironment: JavaSE-25
 Bundle-ClassPath: .,
  libs/nrepl-0.6.0.jar
 Export-Package: barista,

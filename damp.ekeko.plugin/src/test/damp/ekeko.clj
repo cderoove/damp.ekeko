@@ -1,7 +1,7 @@
 (ns test.damp.ekeko
   (:refer-clojure :exclude [== type declare])
   (:require
-    [clojure.core.logic :exclude [is] :as l]
+    [clojure.core.logic :as l]
     [damp.ekeko]
     [damp.ekeko.workspace
      [workspace :as ws]]

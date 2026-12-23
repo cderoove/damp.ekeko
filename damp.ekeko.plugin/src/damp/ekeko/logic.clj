@@ -104,7 +104,7 @@
      (!= ~lvar :ekeko_exception_occurred)
      (equals ~lvar (try ~exp (catch Exception e# 
                                (do 
-                                 (println e#)
+                                 (println (str e#))
                                  :ekeko_exception_occurred))))))
 
 (defmacro 

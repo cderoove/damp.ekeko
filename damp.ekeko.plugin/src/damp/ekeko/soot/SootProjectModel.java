@@ -48,7 +48,9 @@ public class SootProjectModel extends ProjectModel {
 		
 	private Cache<SootMethod, Iterable<SootMethod>> allDynamicMethodCalleesCache;
 	
-	public static final String DEFAULT_SOOTARGS = "-src-prec c -f jimple -keep-line-number -app -w -p jb use-original-names:true " +
+	//Phantom references are needed because classes in the JRE refer to classes that only exist at run time.
+	//Soot does not recognize the jdk packages as library classes by itself.
+	public static final String DEFAULT_SOOTARGS = "-allow-phantom-refs -x jdk.* -src-prec c -f jimple -keep-line-number -app -w -p jb use-original-names:true " +
 			"-p cg.spark cs-demand:true -p jap.npc";
 
 /*  Use these arguments to greatly speed up the Soot analysis. (The sacrifice is that the simple "class hierarchy analysis" is used, 
@@ -182,13 +184,21 @@ public class SootProjectModel extends ProjectModel {
 			int i=0;
 			
 			for(LibraryLocation loc : locs)
-				stringlocs[i++]=loc.getSystemLibraryPath().toOSString();
+				stringlocs[i++]=sootPathForLibrary(loc);
 			
 			return Joiner.on(getClassPathSeparator()).join(stringlocs);
 		} catch (CoreException e) {
 			e.printStackTrace();
 			return "";
 		}
+	}
+
+	//As of Java 9, a JRE no longer consists of jar files. Its only library is the jar with the driver 
+	//for the file system from which its classes can be read. Soot does so for the JRE that runs Eclipse. 
+	private String sootPathForLibrary(LibraryLocation location) {
+		if("jrt-fs.jar".equals(location.getSystemLibraryPath().lastSegment()))
+			return "VIRTUAL_FS_FOR_JDK";
+		return location.getSystemLibraryPath().toOSString();
 	}
 
 	private String classPathForBaseProgram() {

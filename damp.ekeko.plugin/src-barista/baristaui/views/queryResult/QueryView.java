@@ -1,9 +1,6 @@
 package baristaui.views.queryResult;
 
 import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -577,21 +574,16 @@ public class QueryView extends ViewPart {
 		IStructuredSelection sel = (IStructuredSelection) selection;
 		if(sel.isEmpty()) 
 			return;
-		Collection tuple = ((HashMap) sel.getFirstElement()).values();
-		Object element = nth(tuple, activeColumn);
+		if(activeColumn < 0)
+			return;
+		String variable = viewer.getTable().getColumn(activeColumn).getText();
+		Object element = ((Map) sel.getFirstElement()).get(variable);
 		if(element instanceof ASTNode) {
 			ASTNode astNode = (ASTNode) element;
 			MarkerUtility.getInstance().createMarkerAndGoto(astNode);
 		}
 	}
 	
-	private Object nth(Collection coll, int n) {
-		Iterator iterator = coll.iterator();
-		for(int i=0; i<n; i++){
-			iterator.next();
-		}
-		return iterator.next();
-	}
 	// TODO - END Copy-pasted code
 
 	protected void updateTreeViewWith(Map<String, List<Object>> results) {

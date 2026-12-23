@@ -14,7 +14,8 @@
   eclipse-uithread-do
   "Calls its Runnable argument synchronously in the Eclipse UI thread."
   [runnable]
-  (.syncExec (Display/getDefault) runnable))
+  ;conveys bindings, such as those for output and class loading, to the UI thread 
+  (.syncExec (Display/getDefault) (bound-fn* runnable)))
 
 (defn 
   eclipse-uithread-return
@@ -138,7 +139,7 @@
         (fn [sqc]
           (let [wrap-nil (fn [result] (if (nil? result) "nil" result)) 
                 vars (map str logicvars)
-                hmp (new java.util.HashMap (count sqc))]
+                hmp (new java.util.LinkedHashMap)] ;shows variables in the order of the query
             (doseq [v vars]
               (.put hmp v (new java.util.LinkedList)))
             (doseq [resultv sqc

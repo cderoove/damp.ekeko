@@ -7,6 +7,8 @@ import org.eclipse.jface.dialogs.MessageDialog;
 import org.eclipse.swt.widgets.Shell;
 import org.eclipse.ui.handlers.HandlerUtil;
 
+import damp.ekeko.gui.REPLView;
+
 
 public class REPLStartHandler extends AbstractHandler {
 	
@@ -20,7 +22,8 @@ public class REPLStartHandler extends AbstractHandler {
 			MessageDialog.openInformation(shell, 
 					"Ekeko-hosted nREPL server started", 
 					"Successfully started an Ekeko-hosted nREPL server on port " + REPLController.getCurrent().getServerPort() + ".\n" +
-					"Connect to this read-eval-print loop using any of the nREPL clients listed at https://nrepl.org/.");		
+					"Launch queries from the Ekeko REPL view that opens next, or connect to the server using any of the nREPL clients listed at https://nrepl.org/.");
+			REPLView.open(HandlerUtil.getActiveWorkbenchWindowChecked(event).getActivePage());
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

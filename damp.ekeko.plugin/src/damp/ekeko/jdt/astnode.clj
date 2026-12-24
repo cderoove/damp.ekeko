@@ -83,10 +83,15 @@
 ;; ---------------
 
 (def 
+  ^{:doc "Classes of all kinds of ASTNode known to the JDT Ekeko is running on."}
   node-classes
-  (let [lasttypeint 92] ;99 for latest version of Java
-    (for [i (range 1 (inc lasttypeint))]
-      (ASTNode/nodeClassForType i))))
+  ;the JDT does not expose its last node type, and throws an exception for unknown ones
+  (doall
+    (keep (fn [i]
+            (try
+              (ASTNode/nodeClassForType i)
+              (catch IllegalArgumentException e nil)))
+          (range 1 256))))
 
 (def 
   node-classes-as-symbols 
@@ -178,9 +183,16 @@
 (defn 
   nodeclass-property-descriptors 
   ([^Class cls jls]
-    (clojure.lang.Reflector/invokeStaticMethod cls "propertyDescriptors" (to-array [jls])))
+    ;ImplicitTypeDeclaration lacks the static method
+    (when 
+      (some (fn [^java.lang.reflect.Method m] (= "propertyDescriptors" (.getName m))) (.getMethods cls))
+      (clojure.lang.Reflector/invokeStaticMethod cls "propertyDescriptors" (to-array [jls]))))
   ([^Class cls]
-    (nodeclass-property-descriptors cls JavaProjectModel/JLS)))
+    (or
+      (nodeclass-property-descriptors cls JavaProjectModel/JLS)
+      ;the static method of the pattern classes returns null for the latest version of Java, 
+      ;while their instances do know their properties
+      (.structuralPropertiesForType (.createInstance (AST/newAST (int JavaProjectModel/JLS) false) cls)))))
 
 (def 
   property-descriptors-per-node-class

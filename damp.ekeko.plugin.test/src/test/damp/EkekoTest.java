@@ -22,6 +22,7 @@ public class EkekoTest {
 	@BeforeClass
 	public static void ensureTestCasesExist() throws Exception {
 		EkekoTestHelper.ensureProjectImported(myBundle, "/resources/TestCases/", "Ekeko-JDT");
+		EkekoTestHelper.ensureProjectImported(myBundle, "/resources/TestCases/", "TestCase-ModernJava");
 	}
 
 	@Test
@@ -41,6 +42,11 @@ public class EkekoTest {
 	}
 		
 	
+	@Test 
+	public void testEkekoModernJava() {
+		EkekoTestHelper.testClojureNamespace(myBundle,"test.damp.ekeko.modernjava");
+	}
+		
 	@Test 
 	public void testEkekoJDTPersistence() {
 		EkekoTestHelper.testClojureNamespace(myBundle,"test.damp.ekeko.persistence");

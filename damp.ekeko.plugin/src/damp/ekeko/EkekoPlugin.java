@@ -1,5 +1,6 @@
 package damp.ekeko;
 
+import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -39,11 +40,12 @@ public class EkekoPlugin extends AbstractUIPlugin {
 	public void start(BundleContext context) throws Exception {
 		super.start(context);
 		plugin = this;
+		EkekoLog.setStream(new PrintStream(getConsoleStream(), true));
 		EkekoModel.registerDefaultFactories();
 		this.registerContributedFactories();
-		startClojureCode(context);		
+		startClojureCode(context);
 		EkekoModel.getInstance().populate();
-	
+
 	}
 
 	public void stop(BundleContext context) throws Exception {

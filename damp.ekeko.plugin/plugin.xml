@@ -19,6 +19,11 @@
             categoryId="damp.ekeko.commands.category"
             id="damp.ekeko.commands.stopREPL">
       </command>
+      <command
+            name="Open Ekeko REPL"
+            categoryId="damp.ekeko.commands.category"
+            id="damp.ekeko.commands.openREPL">
+      </command>
       
       <command
             categoryId="damp.ekeko.commands.category"
@@ -43,6 +48,10 @@
                      value="false">
                </equals>
             </with></enabledWhen>
+      </handler>
+      <handler
+            class="damp.ekeko.REPLOpenHandler"
+            commandId="damp.ekeko.commands.openREPL">
       </handler>
       <handler
             class="damp.ekeko.EnableNatureOnAllHandler"
@@ -84,6 +93,11 @@
                   tooltip="Stop Ekeko-hosted nREPL server">
             </command>
             <command
+                  commandId="damp.ekeko.commands.openREPL"
+                  label="Open REPL"
+                  tooltip="Open a REPL from which queries can be launched, starting the nREPL server if needed">
+            </command>
+            <command
                   commandId="damp.ekeko.commands.enableNatureOnAll"
                   label="Include all Projects in Queries"
                   tooltip="Includes all Open Projects in Ekeko Queries">
@@ -117,6 +131,14 @@
             class="baristaui.views.queryResult.QueryView"
             id="ekeko.BaristaUI.queryResults"
             name="Ekeko Query Results"
+            restorable="false">
+      </view>
+      <view
+            category="EkekoBarista"
+            class="damp.ekeko.gui.REPLView"
+            icon="icons/ekeko16.png"
+            id="damp.ekeko.gui.REPLView"
+            name="Ekeko REPL"
             restorable="false">
       </view>
    </extension>
@@ -209,14 +231,6 @@
                 icon="icons/ekeko16.png"
                 id="BaristaUI.openInEditor"
                 label="Find node in Editor"
-                menubarPath="popup:BaristaUI.TreeResultsMenu">
-          </action>
-          <action
-                class="baristaui.actions.InspectAction"
-                enablesFor="1"
-                icon="icons/ekeko16.png"
-                id="BaristaUI.inspect"
-                label="Inspect"
                 menubarPath="popup:BaristaUI.TreeResultsMenu">
           </action>
        </objectContribution>

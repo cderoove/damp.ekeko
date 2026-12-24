@@ -10,20 +10,28 @@ Ekeko is meant as the successor to the [SOUL logic program query language](http:
 
 
 ## Installation
-Install the prebuilt Ekeko plugin from the Eclipse update site: 
-[http://soft.vub.ac.be/~cderoove/eclipse/](http://soft.vub.ac.be/~cderoove/eclipse/) 
 
-Ensure plugin dependency [Counterclockwise](http://code.google.com/p/counterclockwise/) is installed (e.g., from its update site found at [http://updatesite.ccw-ide.org/stable/](http://updatesite.ccw-ide.org/stable/)).
+Ekeko requires Eclipse 2026-12 (4.38) or later, running on Java 25 or later. The Eclipse IDE for Java Developers package comes with a suitable JRE.
 
-Using the optional [damp.ekeko.visualizer](https://github.com/cderoove/damp.ekeko/tree/master/damp.ekeko.visualizer.plugin) extension requires dependency [Zest](http://www.eclipse.org/gef/zest/) to be installed (e.g., from its update site found at [http://download.eclipse.org/tools/gef/updates/releases/](http://download.eclipse.org/tools/gef/updates/releases/)).
+1. Build the update site from the root of this repository, using Maven 3.9 and a JDK 25 (`JAVA_HOME`): 
 
-See [Installing New Software](http://help.eclipse.org/juno/topic/org.eclipse.platform.doc.user/tasks/tasks-124.htm) for help on installing Eclipse plugins from an update site. 
+        mvn package -DskipTests
 
-Ekeko has been tested against [Eclipse Luna (4.4)](http://www.eclipse.org)
+2. In Eclipse, select *Help > Install New Software... > Add... > Archive...* and choose `damp.ekeko.repository/target/damp.ekeko.repository-<version>.zip`.
+3. Select *Ekeko*, which includes the optional [damp.ekeko.visualizer](https://github.com/cderoove/damp.ekeko/tree/master/damp.ekeko.visualizer.plugin) extension. Its dependency Zest is installed from the Eclipse release update site.
+4. Accept that the plugins are not signed, and restart Eclipse.
 
-Alternatively, the plugin can also be built from the [damp.ekeko.plugin](https://github.com/cderoove/damp.ekeko/tree/master/damp.ekeko.plugin) project in this repository. Its current build status is:
+The tests are run by `mvn verify`. They open an Eclipse workbench, and therefore need a display. 
 
-[![Build Status](https://travis-ci.org/cderoove/damp.ekeko.svg?branch=master)](https://travis-ci.org/cderoove/damp.ekeko)
+## Usage
+
+1. Select *Ekeko > Include all Projects in Queries*, or include a single project through its context menu.
+2. Select *Ekeko > Start nREPL*. This opens the *Ekeko REPL* view on the `damp.ekeko` namespace.
+3. Type a query such as `(ekeko* [?m] (ast :MethodDeclaration ?m))` and press Enter.
+
+The view can be reopened through *Ekeko > Open REPL*. Any other [nREPL client](https://nrepl.org/) can be connected to the same server.
+
+For the relations about Soot's whole-program analyses, set the entry point of the program on the Ekeko page of the project's properties and select *Enable Ekeko Soot Analyses* in the context menu of the project. The analyses include the Java library, and take in the order of a minute.
 
 ## Documentation
 
@@ -65,8 +73,3 @@ Included dependencies:
 * [Tim Molderez](http://ansymo.ua.ac.be/people/tim-molderez)' Clojure/Java object inspector [Inspector Jay](https://github.com/timmolderez/inspector-jay) (BSD 3-Clause license) 
 * Sable's Java Optimization Framework [Soot](http://www.sable.mcgill.ca/soot/
 ) (LGPL)
-
-External dependencies:
-
-* Eclipse plugin [Counterclockwise](http://code.google.com/p/counterclockwise/
-) (Eclipse Public License) 

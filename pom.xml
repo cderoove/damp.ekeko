@@ -19,30 +19,23 @@
 		<module>./damp.ekeko.feature</module>
 		<module>./damp.ekeko.visualizer.plugin</module>
 		<module>./damp.ekeko.visualizer.feature</module>
- </modules>
+		<module>./damp.ekeko.repository</module>
+	</modules>
 
 
 	<properties>
-			<tycho.version>0.23.0</tycho.version>
-			<tycho-extras.version>0.23.0</tycho-extras.version>
+			<tycho.version>5.0.4</tycho.version>
 			<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-			<neon-repo.url>http://download.eclipse.org/releases/neon</neon-repo.url>
+			<eclipse-repo.url>https://download.eclipse.org/releases/2026-12/</eclipse-repo.url>
 	</properties>
 
 
 	<repositories>
 		<repository>
-			<id>neon</id>
-			<url>${neon-repo.url}</url>
+			<id>eclipse</id>
+			<url>${eclipse-repo.url}</url>
 			<layout>p2</layout>
 		</repository>
-		<repository>
-			<id>Counterclockwise stable versions Site</id>
-			<url>http://updatesite.ccw-ide.org/stable</url>
-			<layout>p2</layout>
-		</repository>
-
-
 	</repositories>
 
 	<distributionManagement>
@@ -67,21 +60,12 @@
 				<version>${tycho.version}</version>
 
 				<configuration>
+					<executionEnvironment>JavaSE-25</executionEnvironment>
 					<environments>
 						<environment>
 							<os>linux</os>
 							<ws>gtk</ws>
-							<arch>x86</arch>
-						</environment>
-						<environment>
-							<os>linux</os>
-							<ws>gtk</ws>
 							<arch>x86_64</arch>
-						</environment>
-						<environment>
-							<os>win32</os>
-							<ws>win32</ws>
-							<arch>x86</arch>
 						</environment>
 						<environment>
 							<os>win32</os>
@@ -92,6 +76,11 @@
 							<os>macosx</os>
 							<ws>cocoa</ws>
 							<arch>x86_64</arch>
+						</environment>
+						<environment>
+							<os>macosx</os>
+							<ws>cocoa</ws>
+							<arch>aarch64</arch>
 						</environment>
 					</environments>
 				</configuration>
@@ -123,9 +112,9 @@
 					<version>${tycho.version}</version>
 					<dependencies>
 						<dependency>
-							<groupId>org.eclipse.tycho.extras</groupId>
+							<groupId>org.eclipse.tycho</groupId>
 							<artifactId>tycho-buildtimestamp-jgit</artifactId>
-							<version>${tycho-extras.version}</version>
+							<version>${tycho.version}</version>
 						</dependency>
 					</dependencies>
 					<configuration>

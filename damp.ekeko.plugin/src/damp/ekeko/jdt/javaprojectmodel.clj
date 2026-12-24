@@ -6,8 +6,8 @@
   (:import 
     [damp.ekeko JavaProjectModel EkekoModel]
     [org.eclipse.core.resources IProject]
-    [org.eclipse.jdt.core JavaCore IJavaProject IPackageFragmentRoot IPackageFragment ICompilationUnit IMember IMethod IJavaElement IType ITypeHierarchy]
-    [org.eclipse.jdt.core.dom ASTNode CompilationUnit IBinding TypeDeclaration MethodDeclaration IMethodBinding 
+    [org.eclipse.jdt.core JavaCore IJavaProject IPackageFragmentRoot IPackageFragment ICompilationUnit IField IMember IMethod IJavaElement IType ITypeHierarchy]
+    [org.eclipse.jdt.core.dom ASTNode AbstractTypeDeclaration CompilationUnit EnumConstantDeclaration EnumDeclaration IBinding TypeDeclaration MethodDeclaration IMethodBinding 
      AnonymousClassDeclaration MethodInvocation SuperMethodInvocation ClassInstanceCreation ConstructorInvocation
      SuperConstructorInvocation ITypeBinding]
     ))
@@ -129,12 +129,32 @@
   [^ICompilationUnit icu ^String key]
   (cu-declaration-for-key (icu-to-ast icu) key))
 
+(declare itype-to-declaration)
+
+(defn-
+  enumconstant-itype-to-declaration
+  "Returns the AnonymousClassDeclaration for the given IType if it is the class body of an enum constant, 
+   nil otherwise. The JDT uses different keys for the IType and the binding of such a body, 
+   so it cannot be found through its key."
+  [^IType it]
+  (let [parent (.getParent it)]
+    (when (and (.isAnonymous it)
+               (instance? IField parent)
+               (.isEnumConstant ^IField parent))
+      (when-let [declaration (itype-to-declaration (.getDeclaringType ^IField parent))]
+        (some (fn [^EnumConstantDeclaration c]
+                (when (= (.getElementName ^IField parent) (.getIdentifier (.getName c)))
+                  (.getAnonymousClassDeclaration c)))
+              (.enumConstants ^EnumDeclaration declaration))))))
+
 (defn 
   itype-to-declaration 
   "Returns the ASTNode that declares the given IType."
   [^IType it]
   (when-let [icu (.getCompilationUnit it)] ;nil if itype came not from source
-    (icu-declaration-for-key icu (.getKey it)))) 
+    (or 
+      (icu-declaration-for-key icu (.getKey it))
+      (enumconstant-itype-to-declaration it))))
 
 (defn 
   imethod-to-declaration 
@@ -196,6 +216,18 @@
 ; JDT Call Graph
 ; --------------
 
+(defn- declaration-bodydeclarations
+  "Returns the body declarations of the ASTNode that declares a type: a class, interface,
+   enum, record, annotation type or anonymous class. Empty for any other ASTNode."
+  [declaration]
+  (cond
+    (instance? AbstractTypeDeclaration declaration)
+    (.bodyDeclarations ^AbstractTypeDeclaration declaration)
+    (instance? AnonymousClassDeclaration declaration)
+    (.bodyDeclarations ^AnonymousClassDeclaration declaration)
+    :else
+    []))
+
 (def method-ancestors-or-descendants
   (memoize ; TODO Clear this cache on project changes! Need to use the clojure/core.memoize funcs for this..
            (fn  
@@ -223,10 +255,7 @@
                                              (and (.isEqualTo (.getErasure t1) (.getErasure t2))
                                                   (recur (rest superps)
                                                          (rest subps)))))))))))
-                       (if
-                         (instance? AnonymousClassDeclaration superclass)
-                         (.bodyDeclarations ^AnonymousClassDeclaration superclass)
-                         (.getMethods ^TypeDeclaration superclass)))
+                       (declaration-bodydeclarations superclass))
                      []))
                  (if ancestors?
                    (type-declaration-allsuperitypes (.getParent m))

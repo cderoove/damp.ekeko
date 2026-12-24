@@ -3,7 +3,7 @@
     :author "Coen De Roover"}
   test.damp.ekeko.persistence
   (:refer-clojure :exclude [== type declare record?])
-  (:require  [clojure.core.logic :exclude [is] :as l])
+  (:require  [clojure.core.logic :as l])
   (:require [test.damp [ekeko :as test]])
   (:require [damp.ekeko.jdt 
              [javaprojectmodel :as javaprojectmodel]

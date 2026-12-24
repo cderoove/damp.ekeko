@@ -1,7 +1,8 @@
-(ns 
+(ns
   ^{:doc "Utility functions for interacting with the Eclipse GUI and opening a Barista view on core.logic results."
     :author "Coen De Roover"}
    damp.ekeko.gui
+   (:require [damp.ekeko.jdt [baristacallbacks]])
    (:import [org.eclipse.ui IWorkbench PlatformUI IWorkbenchPage IWorkingSet IWorkingSetManager]
             [org.eclipse.swt.widgets Display]
             [org.eclipse.jface.window Window]
@@ -13,7 +14,8 @@
   eclipse-uithread-do
   "Calls its Runnable argument synchronously in the Eclipse UI thread."
   [runnable]
-  (.syncExec (Display/getDefault) runnable))
+  ;conveys bindings, such as those for output and class loading, to the UI thread 
+  (.syncExec (Display/getDefault) (bound-fn* runnable)))
 
 (defn 
   eclipse-uithread-return
@@ -22,6 +24,18 @@
   (let [result (atom nil)]
     (eclipse-uithread-do (fn [] (reset! result (runnable))))
     @result))
+
+
+;; Queries
+;; -------
+
+(defn
+  with-query-progress
+  "Calls `f`, which runs the query `querystr`, and returns its value. A host
+   can use this to show that a query is in progress; damp.ekeko.jdtls's
+   counterpart notifies VS Code. Here, the REPL already shows that."
+  [querystr f]
+  (f))
 
 
 ;; Workbench
@@ -125,7 +139,7 @@
         (fn [sqc]
           (let [wrap-nil (fn [result] (if (nil? result) "nil" result)) 
                 vars (map str logicvars)
-                hmp (new java.util.HashMap (count sqc))]
+                hmp (new java.util.LinkedHashMap)] ;shows variables in the order of the query
             (doseq [v vars]
               (.put hmp v (new java.util.LinkedList)))
             (doseq [resultv sqc

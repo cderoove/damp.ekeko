@@ -8,8 +8,6 @@
   (:use [damp.ekeko logic])
   (:use [damp.ekeko.soot soot])
   (:use [damp.ekeko.jdt ast astnode structure aststructure soot convenience markers rewrites])
-  (:import [org.eclipse.ui.IMarkerResolution])
-  (:import [damp.ekeko.EkekoProblemFixer])
   (:import [org.eclipse.jdt.ui ISharedImages JavaUI]))
            
 
